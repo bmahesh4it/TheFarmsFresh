@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Mail, Sparkles, Sprout } from 'lucide-react';
+import { Check, LayoutDashboard, Mail, Sprout } from 'lucide-react';
 import type { SiteContent } from '../types/cms';
 
 interface NewsletterFooterProps {
@@ -20,7 +20,6 @@ export function NewsletterFooter({ content }: NewsletterFooterProps) {
 
   return (
     <footer className="bg-[#0d2118] text-[#faf8f4]">
-      {/* Newsletter Banner */}
       <div id="newsletter" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-white/10 bg-[#143628] p-8 sm:p-12">
           <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -71,7 +70,6 @@ export function NewsletterFooter({ content }: NewsletterFooterProps) {
         </div>
       </div>
 
-      {/* Footer Links */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -84,37 +82,37 @@ export function NewsletterFooter({ content }: NewsletterFooterProps) {
               </span>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#d8e5dc]/75">
-              {content.tagline} Fresh food. Sustainable farming. Better living. Powered by a
-              Firebase-backed content architecture and the FarmsFresh AI Website Studio.
+              {content.tagline} Fresh food. Sustainable farming. Better living. An editorial
+              agriculture and fresh-food portal built for growers and conscious eaters.
             </p>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold tracking-widest text-[#dfa244] uppercase">
-              Portal Sections
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#d8e5dc]/80">
               <li>
-                <a href="#categories" className="hover:text-white">
+                <Link to="/categories" className="hover:text-white">
                   Fresh Food Categories
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#agriculture" className="hover:text-white">
+                <Link to="/agriculture" className="hover:text-white">
                   Agriculture Information Hub
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#articles" className="hover:text-white">
-                  Editorial Articles
-                </a>
+                <Link to="/articles" className="hover:text-white">
+                  Fresh Food Journal
+                </Link>
               </li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold tracking-widest text-[#dfa244] uppercase">
-              Site Management
+              Content Management
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#d8e5dc]/80">
               <li>
@@ -122,12 +120,17 @@ export function NewsletterFooter({ content }: NewsletterFooterProps) {
                   to="/admin"
                   className="inline-flex items-center gap-1.5 text-[#dfa244] hover:underline"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Admin AI Agent Studio
+                  <LayoutDashboard className="h-3.5 w-3.5" />
+                  Open CMS View
                 </Link>
               </li>
               <li className="text-xs text-[#d8e5dc]/55">
-                Published Version: v{content.version}
+                Last updated:{' '}
+                {new Date(content.updatedAt).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
               </li>
             </ul>
           </div>

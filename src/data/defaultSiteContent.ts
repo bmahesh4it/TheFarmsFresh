@@ -5,11 +5,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   tagline: 'From Farm to Fresh Living.',
   domain: 'TheFarmsFresh.com',
   updatedAt: '2026-12-21T15:00:00.000Z',
-  version: 1,
   layout: {
     heroVariant: 'split',
     categoriesColumns: 4,
-    sectionOrder: ['categories', 'agriculture', 'customBlocks', 'articles'],
   },
   hero: {
     eyebrow: 'From Farm to Fresh Living',
@@ -224,8 +222,6 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       ],
     },
   ],
-  customBlocks: [],
-  customPages: [],
   newsletterHeading: 'Receive the Weekly Harvest Dispatch',
   newsletterSubheading:
     'Seasonal crop calendars, regenerative field notes, and farm-fresh recipes delivered every Sunday morning.',

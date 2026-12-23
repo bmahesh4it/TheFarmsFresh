@@ -33,7 +33,7 @@ export function HeroSection({ hero, variant = 'split' }: HeroSectionProps) {
             <span>{hero.eyebrow}</span>
           </div>
 
-          <h1 className="font-display mt-6 text-4xl leading-[1.08] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="font-editorial mt-6 text-4xl leading-[1.08] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
             {hero.headline}
           </h1>
 

@@ -6,9 +6,9 @@ import { useSiteContent } from '../context/SiteContentContext';
 
 export function ArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { activeContent } = useSiteContent();
+  const { content } = useSiteContent();
 
-  const article = activeContent.articles.find((a) => a.slug === slug);
+  const article = content.articles.find((a) => a.slug === slug);
 
   if (!article) {
     return (
@@ -19,17 +19,17 @@ export function ArticleDetailPage() {
             Article not found
           </h1>
           <p className="mt-3 text-sm text-[#143628]/70">
-            The article you requested may have been moved or removed in a recent site update.
+            The article you requested could not be found.
           </p>
           <Link
-            to="/"
+            to="/articles"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#143628] px-5 py-2.5 text-sm font-semibold text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Homepage
+            Browse All Articles
           </Link>
         </main>
-        <NewsletterFooter content={activeContent} />
+        <NewsletterFooter content={content} />
       </div>
     );
   }
@@ -39,11 +39,11 @@ export function ArticleDetailPage() {
       <Navbar />
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
         <Link
-          to="/"
+          to="/articles"
           className="inline-flex items-center gap-2 text-xs font-semibold text-[#2f7556] hover:text-[#143628]"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to TheFarmsFresh.com
+          Back to Fresh Food Journal
         </Link>
 
         <div className="mt-6">
@@ -85,7 +85,7 @@ export function ArticleDetailPage() {
           ))}
         </div>
       </main>
-      <NewsletterFooter content={activeContent} />
+      <NewsletterFooter content={content} />
     </div>
   );
 }
